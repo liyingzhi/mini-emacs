@@ -147,6 +147,23 @@ and `@` for a clean state."
       (propertize (format "%s%s" (car vcs-icon) vcs-branch-name)
                   'face (cdr vcs-icon)))))
 
+(defsubst modeline-mode-name ()
+  "Return the current `mode-name' rendered as a plain string.
+`mode-name' is normally a string, but Emacs 31+ `define-derived-mode'
+accepts a whole mode-line format there; Telega, for instance, sets it to
+a list beginning with an (:eval ...) form.  Render such lists with
+`format-mode-line'."
+  (let ((mn mode-name))
+    (cond ((stringp mn) mn)
+          ((consp mn)
+           (let ((s (condition-case nil
+                        (string-trim (format-mode-line mn))
+                      (error nil))))
+             (cond ((and (stringp s) (not (string-empty-p s))) s)
+                   ((stringp (car mn)) (car mn))
+                   (t "unknow"))))
+          (t "unknow"))))
+
 (setq display-time-string-forms
       '(24-hours ":" minutes " "))
 
@@ -175,9 +192,7 @@ and `@` for a clean state."
                 " "
                 mode-line-misc-info
                 " "
-                (:eval (let ((mode (cond ((consp mode-name) (car mode-name))
-                                         ((stringp mode-name) mode-name)
-                                         (t "unknow")))
+                (:eval (let ((mode (modeline-mode-name))
                              (buffer-encoding (modeline-encoding))
                              (vcs-str (modeline-vcs)))
                          (list
