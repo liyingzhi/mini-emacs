@@ -151,7 +151,8 @@
     (pyim-tsinghua-dict
      :fetcher github
      :repo "redguardtoo/pyim-tsinghua-dict")
-    dumb-jump))
+    dumb-jump
+    (tramp-rpc :fetcher github :repo "ArthurHeymans/emacs-tramp-rpc")))
 
 (packages! *package-early-install-list*)
 

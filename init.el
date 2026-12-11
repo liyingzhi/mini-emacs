@@ -34,4 +34,6 @@
 (require 'init-program)
 (require 'init-markdown)
 
+(require 'init-tramp)
+
 ;;; init.el ends here.
